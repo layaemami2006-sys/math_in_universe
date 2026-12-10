@@ -1,0 +1,576 @@
+My, [12/11/2026 10:40 AM]
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math in Universe | ریاضی در نجوم</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap');
+
+:root {
+ --bg:#070b1c;
+ --panel:#111a35;
+ --purple:#ad8aff;
+ --blue:#69caff;
+ --text:#f4f2ff;
+ --muted:#b5bdd7;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+
+body{
+ font-family:Vazirmatn,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ overflow-x:hidden;
+}
+
+.stars{
+ position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:
+ radial-gradient(white 1px,transparent 1px),
+ radial-gradient(#a78bfa 1px,transparent 1px);
+ background-size:85px 85px,130px 130px;
+ background-position:0 0,40px 50px;
+ opacity:.3;
+}
+
+header{
+ position:sticky;top:0;z-index:20;
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;
+ padding:18px 7%;
+ background:#080d22ed;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid #ffffff12;
+}
+
+.logo{font-size:21px;font-weight:800;color:var(--purple)}
+
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--purple)}
+
+.hero{
+ min-height:80vh;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;text-align:center;
+ padding:50px 20px;
+ background:radial-gradient(ellipse at center,#34205d 0%,transparent 65%);
+}
+
+.eyebrow{color:var(--blue);letter-spacing:3px;font-size:12px}
+
+.hero h1{
+ font-size:clamp(35px,7vw,72px);
+ color:#d5baff;margin:20px 0;
+}
+
+.hero p{max-width:680px;color:var(--muted);line-height:2.3}
+
+.btn{
+ display:inline-block;padding:13px 25px;
+ border:0;border-radius:30px;
+ background:linear-gradient(100deg,#9565ed,#537de8);
+ color:white;font:inherit;cursor:pointer;
+ text-decoration:none;margin:20px 5px;
+ transition:.3s;
+}
+
+.btn:hover{transform:translateY(-4px);filter:brightness(1.15)}
+
+section{padding:75px 8%}
+
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{color:#c6a9ff;font-size:30px;margin-bottom:10px}
+.heading p{color:var(--muted);font-size:14px}
+
+.about{
+ max-width:850px;margin:auto;text-align:center;
+ color:var(--muted);line-height:2.5;
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+
+.card{
+ background:linear-gradient(145deg,#172144,#10162e);
+ border:1px solid #a78bfa25;
+ border-radius:20px;padding:25px;
+ transition:.3s;
+}
+
+.card:hover{transform:translateY(-7px);border-color:var(--purple)}
+.card .emoji{font-size:37px;margin-bottom:15px}
+.card h3{color:#c9afff;margin-bottom:12px;font-size:18px}
+.card p{color:var(--muted);font-size:13px;line-height:2.2}
+
+.solar-box{
+ background:#10162e;
+ border:1px solid #ffffff17;
+ border-radius:25px;
+ padding:30px 15px;
+ text-align:center;
+ overflow:hidden;
+}
+
+.solar-system{
+ position:relative;width:min(100%,480px);
+ aspect-ratio:1;margin:20px auto;
+ display:flex;align-items:center;justify-content:center;
+}
+
+.sun{
+ width:48px;height:48px;border-radius:50%;
+ background:#ffcb54;
+ box-shadow:0 0 35px 12px #ff9e3670;
+ z-index:2;
+}
+
+.orbit{
+ position:absolute;border:1px solid #ffffff35;
+ border-radius:50%;animation:spin linear infinite;
+}
+
+.orbit .planet{
+ position:absolute;top:50%;left:0;
+ transform:translate(-50%,-50%);
+ border-radius:50%;
+}
+
+.mercury{width:85px;height:85px;animation-duration:5s}
+.venus{width:135px;height:135px;animation-duration:9s}
+.earth{width:195px;height:195px;animation-duration:13s}
+.mars{width:255px;height:255px;animation-duration:18s}
+.jupiter{width:325px;height:325px;animation-duration:25s}
+.saturn{width:395px;height:395px;animation-duration:32s}
+
+.mercury .planet{width:9px;height:9px;background:#aaa}
+.venus .planet{width:13px;height:13px;background:#d9a46c}
+.earth .planet{width:15px;height:15px;background:#50aaff;box-shadow:0 0 12px #50aaff}
+.mars .planet{width:12px;height:12px;background:#ed7256}
+.jupiter .planet{width:23px;height:23px;background:#d2a27e}
+.saturn .planet{width:19px;height:19px;background:#e6cf9d}
+
+My, [12/11/2026 10:40 AM]
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+.planet-info{color:var(--muted);font-size:13px;line-height:2}
+
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+
+.gallery img{
+ width:100%;height:210px;object-fit:cover;
+ border-radius:18px;border:1px solid #ffffff20;
+ transition:.3s;
+}
+
+.gallery img:hover{transform:scale(1.025)}
+.gallery p{color:var(--muted);font-size:13px;margin-top:9px}
+
+.fact-box,.quiz-box,.formula-box{
+ background:#131b38;border:1px solid #a78bfa35;
+ padding:30px;border-radius:22px;text-align:center;
+ max-width:800px;margin:auto;
+}
+
+.fact-text{font-size:18px;line-height:2.3;color:#e3d9ff;min-height:75px}
+
+.formula-box{margin-top:20px}
+.equation{
+ direction:ltr;font-size:25px;color:#a9d8ff;
+ margin:22px 0;font-weight:bold;
+}
+
+.quiz-box{text-align:right}
+.question{font-size:18px;color:#e3d5ff;margin-bottom:20px}
+.answers{display:grid;gap:12px}
+
+.answer{
+ padding:13px;border:1px solid #ffffff25;
+ border-radius:12px;background:#20294a;
+ color:white;font:inherit;cursor:pointer;text-align:right;
+}
+.answer:hover{border-color:var(--purple)}
+.answer:disabled{cursor:default;opacity:.8}
+.answer.correct{background:#145a47}
+.answer.wrong{background:#783348}
+
+#feedback{margin-top:18px;color:var(--blue);line-height:2}
+#score{color:#d0b4ff;margin-top:15px}
+
+.rocket{
+ text-align:center;background:linear-gradient(130deg,#171d43,#25204c);
+ padding:35px;border-radius:22px;
+ color:var(--muted);line-height:2.4;
+}
+
+footer{
+ text-align:center;padding:35px;
+ background:#0d1229;color:#aeb6d1;
+ font-size:13px;line-height:2.5;
+}
+
+@media(max-width:650px){
+ header{flex-direction:column}
+ nav{justify-content:center;gap:12px}
+ section{padding:55px 6%}
+ .saturn{width:330px;height:330px}
+ .jupiter{width:275px;height:275px}
+ .mars{width:220px;height:220px}
+ .earth{width:165px;height:165px}
+ .venus{width:115px;height:115px}
+ .mercury{width:75px;height:75px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<header>
+ <div class="logo">✦ MATH IN UNIVERSE</div>
+ <nav>
+  <a href="#about">درباره</a>
+  <a href="#solar">منظومه شمسی</a>
+  <a href="#math">کاربرد ریاضی</a>
+  <a href="#gallery">گالری</a>
+  <a href="#quiz">آزمون</a>
+ </nav>
+</header>
+
+<main>
+
+<div class="hero">
+ <div class="eyebrow">EXPLORE THE UNIVERSE</div>
+ <h1>ریاضی در دنیای نجوم 🌌</h1>
+ <p>
+  از کوچک‌ترین محاسبات تا بزرگ‌ترین کهکشان‌ها؛
+  ریاضی زبانی است که به کمک آن می‌توانیم رازهای جهان هستی
+  را بهتر بشناسیم.
+ </p>
+ <a href="#solar" class="btn">شروع کاوش فضایی ✦</a>
+</div>
+
+<section id="about">
+ <div class="heading">
+  <h2>ریاضی و نجوم چه ارتباطی دارند؟</h2>
+  <p>دو علم شگفت‌انگیز در کنار یکدیگر</p>
+ </div>
+ <p class="about">
+  نجوم علم مطالعه ستاره‌ها، سیاره‌ها، کهکشان‌ها و دیگر اجرام آسمانی است.
+  دانشمندان برای محاسبه فاصله اجرام، سرعت حرکت سیاره‌ها،
+  پیش‌بینی گرفتگی‌ها و بررسی پدیده‌های فضایی از ریاضی استفاده می‌کنند.
+  بدون ریاضی، بسیاری از کشفیات نجومی امکان‌پذیر نبودند.
+ </p>
+</section>
+
+<section id="solar">
+ <div class="heading">
+  <h2>منظومه شمسی متحرک 🪐</h2>
+  <p>سیاره‌ها را در حال گردش به دور خورشید ببین!</p>
+ </div>
+
+ <div class="solar-box">
+  <div class="solar-system">
+   <div class="sun"></div>
+   <div class="orbit mercury"><div class="planet"></div></div>
+   <div class="orbit venus"><div class="planet"></div></div>
+   <div class="orbit earth"><div class="planet"></div></div>
+   <div class="orbit mars"><div class="planet"></div></div>
+   <div class="orbit jupiter"><div class="planet"></div></div>
+   <div class="orbit saturn"><div class="planet"></div></div>
+  </div>
+  <p class="planet-info">
+   ☀️ خورشید در مرکز قرار دارد و سیاره‌ها در مدارهای خود حرکت می‌کنند.
+   <br>
+   توجه: اندازه‌ها و سرعت‌های نمایش‌داده‌شده واقعی نیستند.
+  </p>
+ </div>
+</section>
+
+<section id="math">
+ <div class="heading">
+  <h2>کاربردهای ریاضی در نجوم 📐</h2>
+  <p>ریاضی چگونه به دانشمندان کمک می‌کند؟</p>
+ </div>
+
+My, [12/11/2026 10:40 AM]
+<div class="cards">
+  <div class="card">
+   <div class="emoji">🪐</div>
+   <h3>مدار سیاره‌ها</h3>
+   <p>با استفاده از هندسه و معادلات می‌توان مسیر حرکت سیاره‌ها را محاسبه کرد.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">⭐</div>
+   <h3>فاصله ستاره‌ها</h3>
+   <p>با روش اختلاف منظر و محاسبات مثلثاتی می‌توان فاصله ستاره‌ها را اندازه گرفت.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌑</div>
+   <h3>سیاه‌چاله‌ها</h3>
+   <p>معادلات ریاضی در بررسی گرانش و رفتار فضا و زمان نقش مهمی دارند.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🚀</div>
+   <h3>فضاپیماها</h3>
+   <p>برای محاسبه مسیر، سرعت و زمان حرکت فضاپیماها از ریاضیات استفاده می‌شود.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🌘</div>
+   <h3>گرفتگی‌ها</h3>
+   <p>محاسبات نجومی به پیش‌بینی زمان خورشیدگرفتگی و ماه‌گرفتگی کمک می‌کنند.</p>
+  </div>
+  <div class="card">
+   <div class="emoji">🔭</div>
+   <h3>رصد آسمان</h3>
+   <p>آمار و محاسبات برای تحلیل داده‌های تلسکوپ‌ها و کشف اجرام جدید کاربرد دارند.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <h2>فرمول‌های شگفت‌انگیز ریاضی</h2>
+  <p>چند نمونه از فرمول‌های کاربردی در نجوم</p>
+ </div>
+
+ <div class="formula-box">
+  <h3>۱. قانون گرانش عمومی نیوتن</h3>
+  <div class="equation">F = G(m₁ × m₂) / r²</div>
+  <p class="planet-info">
+   این فرمول نیروی گرانشی میان دو جسم را محاسبه می‌کند.
+  </p>
+ </div>
+
+ <div class="formula-box">
+  <h3>۲. سرعت</h3>
+  <div class="equation">v = d / t</div>
+  <p class="planet-info">
+   سرعت برابر است با مسافت طی‌شده تقسیم بر زمان.
+  </p>
+ </div>
+
+ <div class="formula-box">
+  <h3>۳. قانون سوم کپلر</h3>
+  <div class="equation">T² ∝ a³</div>
+  <p class="planet-info">
+   مربع دوره گردش سیاره با مکعب نیم‌محور بزرگ مدار آن متناسب است.
+  </p>
+ </div>
+</section>
+
+<section id="gallery">
+ <div class="heading">
+  <h2>گالری شگفتی‌های کیهان 🔭</h2>
+  <p>نگاهی به زیبایی‌های جهان هستی</p>
+ </div>
+
+ <div class="gallery">
+  <div>
+   <img src="c:\Users\hp\Downloads\Eitaa Desktop\photo_2026-12-11_10-57-45.jpg" alt="کهکشان">
+   
+   <p>کهکشان‌ها و میلیون‌ها ستاره</p>
+  </div>
+  <div>
+   <img src="c:\Users\hp\Downloads\Eitaa Desktop\photo_2026-12-11_10-55-09.jpg" alt="زمین">
+   <p>سیاره زمین از فضا</p>
+  </div>
+  <div>
+   <img src="c:\Users\hp\Downloads\Eitaa Desktop\photo_2026-12-11_10-55-13.jpg" alt="آسمان">
+   <p>شکوه طبیعت و آسمان</p>
+  </div>
+  <div>
+   <img src="c:\Users\hp\Downloads\Eitaa Desktop\photo_2026-12-11_10-55-16.jpg" alt="فضا">
+   <p>نمایی از جهان بی‌کران</p>
+  </div>
+ </div>
+ <p class="planet-info" style="text-align:center;margin-top:18px">
+  تصاویر این گالری نمونه‌های نمایشی هستند و لزوماً تصاویر رسمی جیمز وب نیستند.
+ </p>
+</section>
+
+<section>
+ <div class="heading">
+  <h2>دانستنی‌های فضایی 🌠</h2>
+  <p>هر بار یک حقیقت جدید کشف کن!</p>
+ </div>
+
+ <div class="fact-box">
+  <p class="fact-text" id="fact">
+   برای دیدن یک حقیقت جالب فضایی روی دکمه زیر بزن!
+  </p>
+  <button class="btn" onclick="newFact()">دانستنی بعدی ✨</button>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <h2>ریاضی در سفرهای فضایی 🚀</h2>
+ </div>
+ <div class="rocket">
+  تصور کن قرار است یک فضاپیما از زمین به مریخ سفر کند!
+  <br>
+  دانشمندان باید با کمک ریاضی مسیر مناسب، سرعت حرکت،
+  زمان رسیدن و تأثیر نیروی گرانش را محاسبه کنند.
+  <br>
+  حتی یک محاسبه اشتباه می‌تواند مسیر مأموریت را تغییر دهد.
+ </div>
+</section>
+
+<section id="quiz">
+ <div class="heading">
+  <h2>آزمون فضایی تو 🧠</h2>
+  <p>دانشت را در ریاضی و نجوم امتحان کن!</p>
+ </div>
+
+ <div class="quiz-box">
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <p id="feedback"></p>
+  <p id="score">امتیاز: ۰</p>
+  <button class="btn" onclick="nextQuestion()">سؤال بعدی ←</button>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <h3>✦ MATH IN UNIVERSE ✦</h3>
+ <p>جهان را با زبان ریاضی کشف کن.</p>
+ <p>یک پروژه آموزشی درباره کاربرد ریاضی در نجوم | ۲۰۲۶</p>
+</footer>
+
+My, [12/11/2026 10:40 AM]
+<script>
+const facts = [
+ "مشتری بزرگ‌ترین سیاره منظومه شمسی است.",
+ "نور خورشید تقریباً ۸ دقیقه و ۲۰ ثانیه طول می‌کشد تا به زمین برسد.",
+ "زحل به خاطر حلقه‌های زیبایش شناخته می‌شود.",
+ "ماه تنها قمر طبیعی زمین است.",
+ "راه شیری کهکشانی است که منظومه شمسی ما در آن قرار دارد.",
+ "اختلاف منظر یکی از روش‌های اندازه‌گیری فاصله ستاره‌هاست.",
+ "یک سال نوری واحد اندازه‌گیری فاصله است، نه زمان."
+];
+
+function newFact(){
+ const random = Math.floor(Math.random()*facts.length);
+ document.getElementById("fact").textContent=facts[random];
+}
+
+const questions = [
+ {
+  q:"کدام سیاره بزرگ‌ترین سیاره منظومه شمسی است؟",
+  a:["زمین","مریخ","مشتری","زهره"],
+  correct:2,
+  info:"مشتری بزرگ‌ترین سیاره منظومه شمسی است."
+ },
+ {
+  q:"واحد سال نوری برای اندازه‌گیری چیست؟",
+  a:["زمان","فاصله","سرعت","جرم"],
+  correct:1,
+  info:"سال نوری فاصله‌ای است که نور در یک سال طی می‌کند."
+ },
+ {
+  q:"کدام علم در محاسبه مدار سیاره‌ها نقش مهمی دارد؟",
+  a:["هندسه","موسیقی","ادبیات","تاریخ"],
+  correct:0,
+  info:"هندسه و ریاضیات در بررسی مدارها کاربرد دارند."
+ },
+ {
+  q:"مرکز منظومه شمسی چیست؟",
+  a:["زمین","ماه","خورشید","مریخ"],
+  correct:2,
+  info:"خورشید در مرکز منظومه شمسی قرار دارد."
+ },
+ {
+  q:"در فرمول سرعت، مسافت بر چه چیزی تقسیم می‌شود؟",
+  a:["جرم","زمان","نیرو","دما"],
+  correct:1,
+  info:"سرعت برابر مسافت تقسیم بر زمان است."
+ }
+];
+
+let current=0;
+let score=0;
+let answered=false;
+
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=
+ (current+1)+" از "+questions.length+" - "+q.q;
+
+ const container=document.getElementById("answers");
+ container.innerHTML="";
+ document.getElementById("feedback").textContent="";
+ answered=false;
+
+ q.a.forEach((answer,index)=>{
+  const button=document.createElement("button");
+  button.className="answer";
+  button.textContent=answer;
+  button.onclick=()=>checkAnswer(index,button);
+  container.appendChild(button);
+ });
+
+ document.getElementById("score").textContent="امتیاز: "+score;
+}
+
+function checkAnswer(index,button){
+ if(answered)return;
+ answered=true;
+
+ const q=questions[current];
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach((b,i)=>{
+  b.disabled=true;
+  if(i===q.correct)b.classList.add("correct");
+ });
+
+ if(index===q.correct){
+  score++;
+  document.getElementById("feedback").textContent="آفرین! پاسخ درست بود ✨ "+q.info;
+ }else{
+  button.classList.add("wrong");
+  document.getElementById("feedback").textContent="این بار اشتباه شد! "+q.info;
+ }
+
+ document.getElementById("score").textContent="امتیاز: "+score;
+}
+
+function nextQuestion(){
+ if(!answered){
+  document.getElementById("feedback").textContent="اول به سؤال پاسخ بده!";
+  return;
+ }
+
+ current++;
+
+ if(current>=questions.length){
+  document.getElementById("question").textContent="آزمون تمام شد! 🌟";
+  document.getElementById("answers").innerHTML="";
+  document.getElementById("feedback").textContent=
+  "امتیاز نهایی تو: "+score+" از "+questions.length;
+  document.getElementById("score").textContent="پایان آزمون";
+  current=-1;
+  score=0;
+  return;
+ }
+
+ showQuestion();
+}
+
+showQuestion();
+</script>
+
+</body>
+</html>
